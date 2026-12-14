@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,96347,e=>{"use strict";var a=e.i(52507),t=e.i(45509);e.s(["createOnigurumaEngine",()=>t.createOnigurumaEngine,"getDefaultWasmLoader",()=>t.getDefaultWasmLoader,"loadWasm",()=>t.loadWasm,"setDefaultWasmLoader",()=>t.setDefaultWasmLoader,"t",()=>a.t])}]);
