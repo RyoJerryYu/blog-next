@@ -1,5 +1,5 @@
-__turbopack_load_page_chunks__("/articles/[slug]", [
-  "static/chunks/0r8yw5k2gh7c-.js",
+__turbopack_load_page_chunks__("/learn_from_ai", [
+  "static/chunks/431e01qu-hdxc.js",
   "static/chunks/1a__4ag0fko5j.js",
   "static/chunks/06pka_59hk2vt.js",
   "static/chunks/0ctrpkiopgzn4.js",
@@ -13,5 +13,5 @@ __turbopack_load_page_chunks__("/articles/[slug]", [
   "static/chunks/1_bjxhrj7nwua.js",
   "static/chunks/0nqjx2l00jt2z.css",
   "static/chunks/3i5grqv50laoc.css",
-  "static/chunks/turbopack-1tywt6a8l4a6p.js"
+  "static/chunks/turbopack-44-omgon9ykdf.js"
 ])

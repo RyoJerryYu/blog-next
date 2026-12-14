@@ -1,5 +1,5 @@
 __turbopack_load_page_chunks__("/ideas/[slug]", [
-  "static/chunks/3mnkfklo9nefo.js",
+  "static/chunks/2mv4-aww1o17c.js",
   "static/chunks/1a__4ag0fko5j.js",
   "static/chunks/06pka_59hk2vt.js",
   "static/chunks/0ctrpkiopgzn4.js",
@@ -13,5 +13,5 @@ __turbopack_load_page_chunks__("/ideas/[slug]", [
   "static/chunks/1_bjxhrj7nwua.js",
   "static/chunks/0nqjx2l00jt2z.css",
   "static/chunks/3i5grqv50laoc.css",
-  "static/chunks/turbopack-27wnmx6fr9uex.js"
+  "static/chunks/turbopack-2klmx8otal97n.js"
 ])

@@ -1,5 +1,5 @@
-__turbopack_load_page_chunks__("/ygowiki/[[...slugs]]", [
-  "static/chunks/3blc54washqe7.js",
+__turbopack_load_page_chunks__("/testwiki/[[...slugs]]", [
+  "static/chunks/1y_ww7y70kof0.js",
   "static/chunks/1a__4ag0fko5j.js",
   "static/chunks/1mxgzu7kkwjvk.js",
   "static/chunks/0ctrpkiopgzn4.js",
@@ -13,5 +13,5 @@ __turbopack_load_page_chunks__("/ygowiki/[[...slugs]]", [
   "static/chunks/0almi8spkeyu-.js",
   "static/chunks/0nqjx2l00jt2z.css",
   "static/chunks/3i5grqv50laoc.css",
-  "static/chunks/turbopack-3kw27p4kkp3f3.js"
+  "static/chunks/turbopack-0kz3q-jqdl098.js"
 ])
