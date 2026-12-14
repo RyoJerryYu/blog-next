@@ -6,28 +6,28 @@ self.__BUILD_MANIFEST = {
     "static/chunks/3_r7xyofja060.js"
   ],
   "/articles": [
-    "static/chunks/318ut804aq39u.js"
+    "static/chunks/3iasbl49j1ryh.js"
   ],
   "/articles/[slug]": [
-    "static/chunks/0vhnv3pemumu7.js"
+    "static/chunks/06x-ti_fgm8m6.js"
   ],
   "/clips": [
     "static/chunks/0v-c1q8pxzu1j.js"
   ],
   "/ideas": [
-    "static/chunks/1-8achqdi3jzl.js"
+    "static/chunks/2i7rzlzo033hu.js"
   ],
   "/ideas/[slug]": [
-    "static/chunks/30jonsuig_m1n.js"
+    "static/chunks/1xpdnndvqnno0.js"
   ],
   "/jessiecode-wiki/[[...slugs]]": [
-    "static/chunks/07q2zh101kj7j.js"
+    "static/chunks/2eb961uya7i9u.js"
   ],
   "/learn_from_ai": [
-    "static/chunks/2bjvmz_-mbpxc.js"
+    "static/chunks/00j2zz1wuga0x.js"
   ],
   "/learn_from_ai/[slug]": [
-    "static/chunks/43lntfspcl7r8.js"
+    "static/chunks/3zvabzgu65glp.js"
   ],
   "/prev": [
     "static/chunks/354x1afyg9g_t.js"
@@ -39,10 +39,10 @@ self.__BUILD_MANIFEST = {
     "static/chunks/2u-jr604d1ii-.js"
   ],
   "/testwiki/[[...slugs]]": [
-    "static/chunks/05mkp09_dcl9z.js"
+    "static/chunks/0v62dc9nkwgi4.js"
   ],
   "/ygowiki/[[...slugs]]": [
-    "static/chunks/0rqpo2u4f3rvr.js"
+    "static/chunks/06dy7eucynuj5.js"
   ],
   "__rewrites": {
     "afterFiles": [],
