@@ -1,0 +1,153 @@
+# gh 命令白名单（由本地 gh-access-policy 插件读取）
+#
+# 规则按顺序求值，第一条命中生效。修改后保存即可，插件会在下一次调用时重新读取。
+# 需要调整白名单时只改这个文件，不需要改任何插件代码。
+
+rules:
+  # 合并 PR 始终需要用户确认（放在允许规则之前）。
+  - id: gh-pr-merge-ask
+    match:
+      tools: [bash, pwsh]
+      argv:
+        command: gh
+        args: ["pr", "merge"]
+    action: ask
+    reason: "合并 PR 前需要你的确认"
+
+  # 允许常用的 gh 操作：创建 PR、查看 PR/CI、只读查询。
+  - id: gh-pr-create
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["pr", "create"] } }
+    action: allow
+    reason: "允许创建 PR"
+
+  - id: gh-pr-list
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["pr", "list"] } }
+    action: allow
+    reason: "允许列出 PR"
+
+  - id: gh-pr-view
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["pr", "view"] } }
+    action: allow
+    reason: "允许查看 PR"
+
+  - id: gh-pr-status
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["pr", "status"] } }
+    action: allow
+    reason: "允许查看 PR 状态"
+
+  - id: gh-pr-checks
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["pr", "checks"] } }
+    action: allow
+    reason: "允许查看 PR 的 CI 检查"
+
+  - id: gh-pr-diff
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["pr", "diff"] } }
+    action: allow
+    reason: "允许查看 PR diff"
+
+  - id: gh-run-list
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["run", "list"] } }
+    action: allow
+    reason: "允许列出 CI 运行"
+
+  - id: gh-run-view
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["run", "view"] } }
+    action: allow
+    reason: "允许查看 CI 运行"
+
+  - id: gh-run-watch
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["run", "watch"] } }
+    action: allow
+    reason: "允许观察 CI 运行"
+
+  - id: gh-workflow-list
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["workflow", "list"] } }
+    action: allow
+    reason: "允许列出 workflow"
+
+  - id: gh-workflow-view
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["workflow", "view"] } }
+    action: allow
+    reason: "允许查看 workflow"
+
+  - id: gh-issue-list
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["issue", "list"] } }
+    action: allow
+    reason: "允许列出 issue"
+
+  - id: gh-issue-view
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["issue", "view"] } }
+    action: allow
+    reason: "允许查看 issue"
+
+  - id: gh-issue-status
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["issue", "status"] } }
+    action: allow
+    reason: "允许查看 issue 状态"
+
+  - id: gh-repo-view
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["repo", "view"] } }
+    action: allow
+    reason: "允许查看仓库信息"
+
+  - id: gh-auth-status
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["auth", "status"] } }
+    action: allow
+    reason: "允许查看 gh 登录状态"
+
+  - id: gh-release-list
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["release", "list"] } }
+    action: allow
+    reason: "允许列出 release"
+
+  - id: gh-release-view
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["release", "view"] } }
+    action: allow
+    reason: "允许查看 release"
+
+  - id: gh-label-list
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["label", "list"] } }
+    action: allow
+    reason: "允许列出 label"
+
+  - id: gh-search
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["search"] } }
+    action: allow
+    reason: "允许搜索"
+
+  - id: gh-status
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["status"] } }
+    action: allow
+    reason: "允许查看 gh 状态"
+
+  - id: gh-help-version
+    match: { tools: [bash, pwsh], argv: { command: gh, anyArg: ["--help", "--version"] } }
+    action: allow
+    reason: "允许查看 gh 帮助或版本"
+
+  # 只读 gh api：不带写方法/字段/输入参数时允许。
+  - id: gh-api-read
+    match:
+      tools: [bash, pwsh]
+      argv:
+        command: gh
+        args:
+          - api
+          - "!-X*"
+          - "!--method*"
+          - "!-f*"
+          - "!-F*"
+          - "!--field*"
+          - "!--raw-field*"
+          - "!--input*"
+    action: allow
+    reason: "允许只读 gh api 调用"
+
+  # 其他未列出的 gh 命令（包括其他写操作）仍需要确认。
+  - id: gh-default-ask
+    match:
+      tools: [bash, pwsh]
+      argv:
+        command: gh
+    action: ask
+    reason: "该 gh 命令不在白名单中，需要你的确认"
