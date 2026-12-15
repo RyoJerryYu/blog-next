@@ -1,6 +1,0 @@
-{
-  "meta": {
-    "title": "gh 命令策略",
-    "description": "读取可编辑的 .dsh/rules.yaml 来决定 gh 命令放行、询问或拒绝，同时让 gh 能在工作区沙箱里读取 macOS keychain。"
-  }
-}
