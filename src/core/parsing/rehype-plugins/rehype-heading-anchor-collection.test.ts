@@ -3,10 +3,8 @@ import rehypeStringify from "rehype-stringify";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
-import {
-  AnchorTree,
-  rehypeHeadingAnchorCollection,
-} from "./rehype-heading-anchor-collection";
+import type { AnchorTree } from "./rehype-heading-anchor-collection-types";
+import { rehypeHeadingAnchorCollection } from "./rehype-heading-anchor-collection";
 
 describe("rehype heading anchor collection", () => {
   const newProcessor = () => {
