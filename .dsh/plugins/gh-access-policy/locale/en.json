@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "gh command policy",
+    "description": "Gates gh commands from the editable .dsh/rules.yaml (allow, ask, or deny) while also letting gh read the macOS keychain in the workspace sandbox."
+  }
+}

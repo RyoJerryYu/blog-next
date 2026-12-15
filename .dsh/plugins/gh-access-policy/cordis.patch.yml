@@ -1,0 +1,15 @@
+# gh workflow configuration layer.
+#
+# Add the macOS per-user cache directory to the workspace-write boundary so gh
+# can read its OAuth token from the system keychain without escalating, and
+# mount the local gh-access-policy plugin that reads .dsh/rules.yaml.
+- id: sandbox-policy
+  name: '@deepseek-ai/dsh-sandbox-policy'
+  config:
+    mode: !!js process.env.DSH_PERMISSION_MODE ?? 'workspace-write'
+    workspaceRoot: !!js process.cwd()
+    additionalWritableRoots: !!js '(process.platform === "darwin" && process.env.TMPDIR ? [process.env.TMPDIR.replace(/^\/var\//, "/private/var/").replace(/\/T\/?$/, "/C")] : [])'
+
+- insert:
+    - id: gh-access-policy
+      name: '@local/gh-access-policy'
