@@ -14,10 +14,15 @@ const TagsBox: React.FC<TagsBoxProps> = (props: TagsBoxProps) => {
   return (
     <Stack
       direction="row"
-      flexWrap="wrap"
-      gap="0.5rem" // gap-2
       className={props.className}
-      sx={props.sx}
+      sx={[
+        { flexWrap: "wrap", gap: "0.5rem" }, // gap-2
+        ...(Array.isArray(props.sx)
+          ? props.sx
+          : props.sx
+            ? [props.sx]
+            : []),
+      ]}
     >
       {props.tags.map((tagInfo) => {
         return (

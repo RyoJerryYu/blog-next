@@ -36,7 +36,6 @@ const BackRefListElement = ({ postMeta, url }: BackRefListElementProps) => {
       <Link href={url} style={{ textDecoration: "none", color: "inherit" }}>
         <Stack
           direction="row"
-          alignItems="center"
           sx={{
             display: "flex", // flex items-center
             alignItems: "center",
