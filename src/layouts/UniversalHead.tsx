@@ -1,4 +1,5 @@
-import { PROD_SITE_URL, SITE_NAME, SITE_URL } from "@/utils/env-var";
+import { getCanonicalUrl } from "@/utils/canonical-url";
+import { SITE_NAME, SITE_URL } from "@/utils/env-var";
 import { resourcePath } from "@/utils/path-resolve";
 import dayjs from "dayjs";
 import Head from "next/head";
@@ -99,6 +100,8 @@ export const SEOObject = (props: SEOObjectProps) => {
 
 const UniversalHead = () => {
   const route = useRouter();
+  const canonicalUrl = getCanonicalUrl(route.asPath, route.basePath);
+  const isErrorPage = route.pathname === "/_error" || route.pathname === "/404";
   return (
     <>
       <Title force>{SITE_NAME}</Title>
@@ -108,7 +111,10 @@ const UniversalHead = () => {
       <SEOImage>{`/img/home-bg-kasumi-hanabi.jpg`}</SEOImage>
       <SEOObject />
       <Head>
-        <meta property="og:url" content={`${PROD_SITE_URL}${route.asPath}`} />
+        {!isErrorPage && (
+          <link key="canonical" rel="canonical" href={canonicalUrl} />
+        )}
+        <meta property="og:url" content={canonicalUrl} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@ryo_okami" />
         <meta name="twitter:creator" content="@ryo_okami" />
