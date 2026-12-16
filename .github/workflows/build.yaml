@@ -52,12 +52,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           # update the Node version to meet your needs
-          node-version: 22
+          node-version-file: .nvmrc
           cache: yarn
 
       - name: Build
         run: |
-          yarn install
+          yarn install --frozen-lockfile
           yarn build
           touch out/.nojekyll
         env:

@@ -445,3 +445,33 @@ main().catch((e) => {
   process.exit(1);
 });
 ```
+
+## 构建失败：`mermaid.json` 被当成 JSON 解析，但内容是 JS
+
+### 现象（Symptoms）
+
+- `yarn build` 的 `prebuild` 阶段失败，命令是 `tsx -C import scripts/init-cache.ts`。
+- 报错类似：
+
+  ```text
+  SyntaxError: /.../src/grammars/mermaid.json: Unexpected token 'v', "var displayName"... is not valid JSON
+  ```
+
+- 仓库里的 `src/grammars/mermaid.json` 实际是合法 JSON；错误里的 `var displayName="Mermaid"...` 是 esbuild 把 JSON 转成 ESM 后的 JS 输出。
+
+### 根因（Root Cause）
+
+- tsx 4.23.15 在 Node ≥ 22.22.3 上改用 Node 同步 `module.registerHooks`；Node 的 hook 在处理 CJS 内部的 `require()` 时错误地给出了 `import` condition（[nodejs/node#51327](https://github.com/nodejs/node/issues/51327)）。
+- tsx 因此把 `require("./mermaid.json")` 误判成 ESM import，用 esbuild 把 JSON 转成 JS，再交给 Node 的 JSON loader 执行 `JSON.parse`，于是报错。
+- 本地 Node 22.20.0 仍走旧的 async hook 路径，所以同一个 tsx 版本可能通过；CI 的 `node-version: 22` 浮动到 22.23.5 后暴露。
+- 旧写法 `tsx -C import scripts/init-cache.ts` 依赖了不明确的模块类型：根包没有 `"type"`，tsx 按 CommonJS 兼容路径运行，再用 `-C import` 让 CJS `require()` 能命中 ESM-only 依赖。
+
+### 如何解决（Fix）
+
+项目统一为显式 ESM：
+
+1. 根 `package.json` 增加 `"type": "module"`。
+2. 根目录 4 个 CJS 配置同步迁移为 ESM：`jest.config.js`、`next.config.js`、`postcss.config.js`、`next-sitemap.config.js`。
+3. `prebuild` 改回标准写法 `tsx scripts/init-cache.ts`，删除 `-C import`。
+
+不要在 tsx prebuild 中重新引入 `-C import`，也不要用子目录 `package.json` 临时覆盖模块类型。
