@@ -54,7 +54,6 @@ export default function Home() {
         >
           <Stack
             direction="column"
-            alignItems="center"
             sx={{
               position: "absolute", // absolute
               zIndex: 0, // z-0
