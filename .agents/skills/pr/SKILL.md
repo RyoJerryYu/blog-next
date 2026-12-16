@@ -1,6 +1,6 @@
 ---
 name: pr
-description: "Use when writing a PR body."
+description: "Use when opening a PR or writing its body."
 metadata:
   credits:
     skill: show-me
@@ -9,7 +9,19 @@ metadata:
     url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
 
-Use this template for writing the PR body:
+## Opening the PR
+
+Before writing the body:
+
+1. Check whether the head branch already has a PR and reuse it instead of creating a duplicate:
+   ```sh
+   gh pr list --repo <owner>/<repo> --head <branch> --state all
+   ```
+2. Push the branch if it has no upstream: `git push -u origin <branch>`.
+3. Create the PR: `gh pr create --base <base> --head <branch> --title <title> --body <body>`.
+4. If this PR supersedes other PRs, name them in the body (`Supersedes #123, #456`).
+
+Then write the body with this template:
 
 ```markdown
 ## Summary
