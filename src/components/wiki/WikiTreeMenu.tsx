@@ -1,4 +1,3 @@
-"use client";
 import { WikiTreeNode } from "@/core/indexing/index-building/wiki-tree-index-builder/types";
 import { Box } from "@mui/material";
 import Link from "next/link";

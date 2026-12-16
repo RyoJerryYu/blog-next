@@ -1,4 +1,3 @@
-"use client";
 import { langAlias, langs } from "@/grammars";
 import { Box } from "@mui/material";
 import ShikiHighlighter from "react-shiki";

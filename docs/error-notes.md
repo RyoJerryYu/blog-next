@@ -475,3 +475,31 @@ main().catch((e) => {
 3. `prebuild` 改回标准写法 `tsx scripts/init-cache.ts`，删除 `-C import`。
 
 不要在 tsx prebuild 中重新引入 `-C import`，也不要用子目录 `package.json` 临时覆盖模块类型。
+
+## 单元测试失败：`Response is not defined`
+
+### 现象（Symptoms）
+
+- `yarn test-ci` 中 `remark-obsidian-wikilink`、`remark-obsidian-rich` 等测试失败。
+- 报错为：
+
+  ```text
+  Failed to render abstract ... [next-mdx-remote] error compiling MDX:
+  Response is not defined
+  ```
+
+- `yarn build` 通过，只有单元测试失败。
+
+### 根因（Root Cause）
+
+- `react-shiki` 升级后连带升级 `shiki`，其中 `@shikijs/engine-oniguruma@4.6.1` 的 `wasm-inlined.mjs` 在模块顶层用 `new Response(new Blob([binary]).stream().pipeThrough(new DecompressionStream("gzip"))).bytes()` 包装内嵌的 Oniguruma Wasm。
+- Jest 默认的 `jest-environment-jsdom` 用 jsdom 的 `window` 替换测试全局对象，缺少 `Response`、`DecompressionStream`、`TextEncoder`，且 jsdom 的 `Blob` 没有 `.stream()`；模块一 import 就抛出异常。
+- 这些测试调用 `loadCache()` → `parseMdx()` → Shiki，测的是 Node 侧构建/预渲染代码，并不是浏览器代码。Node 22 的构建进程和现代浏览器都有这些 Web API，所以构建和实际页面没有这个问题。
+
+### 如何解决（Fix）
+
+- Jest 默认 `testEnvironment` 使用 `node`，覆盖 Node-only 与 Isomorphic 的纯逻辑/服务端渲染测试；
+- 真正需要 DOM 的测试在文件顶部显式写 `/** @jest-environment jsdom */`，缺失的 Web API 在测试侧显式 polyfill 或 mock；
+- 依赖 canvas / WebGL / 真实 WASM 等行为的 Browser-only 代码用真实浏览器测试（如 Playwright），不要用 jsdom 模拟。
+
+不要在 Isomorphic 或 Node-only 代码里为了 jsdom 加 `Response` 等运行时判断；先确认被测代码的 runtime contract，再选择测试环境。

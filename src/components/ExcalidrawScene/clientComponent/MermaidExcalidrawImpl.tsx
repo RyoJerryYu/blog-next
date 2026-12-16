@@ -1,4 +1,3 @@
-"use client";
 import { Loading } from "@/components/Loading/Loading";
 import { useMutex } from "@/hooks/use-mutex";
 import { convertToExcalidrawElements } from "@excalidraw/excalidraw";
