@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,93355,a=>{"use strict";var b=a.i(94909);a.i(48380),a.S([b,"createArchitectureServices,w"],93355)}]);
