@@ -1,3 +1,15 @@
+# 错误笔记
+
+构建或 CI 失败时，先按报错关键词定位到对应条目。
+
+| 报错关键词 | 条目 |
+| --- | --- |
+| `Could not parse expression with acorn`、`Unexpected character '∈'`、`[next-mdx-remote] error compiling MDX` | [MDX 编译失败：`Could not parse expression with acorn`](#mdx-编译失败could-not-parse-expression-with-acorn) |
+| `mermaid.json`、`is not valid JSON`、`tsx` prebuild 失败 | [构建失败：`mermaid.json` 被当成 JSON 解析，但内容是 JS](#构建失败mermaidjson-被当成-json-解析但内容是-js) |
+| `ERR_PACKAGE_PATH_NOT_EXPORTED`、`estree-walker` | [同一条 tsx prebuild 条目](#构建失败mermaidjson-被当成-json-解析但内容是-js) |
+| `Response is not defined`、`jest-environment-jsdom`、`yarn test-ci` 失败 | [单元测试失败：`Response is not defined`](#单元测试失败response-is-not-defined) |
+| `Failed to load SWC binary`、`esbuild ... another platform` | [Node 与原生依赖架构不一致（SWC / esbuild）](#本地测试构建失败node-与原生依赖架构不一致swc--esbuild) |
+
 ## MDX 编译失败：`Could not parse expression with acorn`
 
 ### 现象（Symptoms）
@@ -458,6 +470,13 @@ main().catch((e) => {
   ```
 
 - 仓库里的 `src/grammars/mermaid.json` 实际是合法 JSON；错误里的 `var displayName="Mermaid"...` 是 esbuild 把 JSON 转成 ESM 后的 JS 输出。
+- 另一种同源症状（旧 CJS 配置下运行 `tsx -C import scripts/init-cache.ts`）：
+
+  ```text
+  Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: No "exports" main defined in .../node_modules/estree-walker/package.json
+  ```
+
+  报错来自 `tsx` 的模块解析，不是 `estree-walker` 包损坏；按下面的显式 ESM 方案统一模块类型。
 
 ### 根因（Root Cause）
 
@@ -503,3 +522,44 @@ main().catch((e) => {
 - 依赖 canvas / WebGL / 真实 WASM 等行为的 Browser-only 代码用真实浏览器测试（如 Playwright），不要用 jsdom 模拟。
 
 不要在 Isomorphic 或 Node-only 代码里为了 jsdom 加 `Response` 等运行时判断；先确认被测代码的 runtime contract，再选择测试环境。
+
+## 本地测试/构建失败：Node 与原生依赖架构不一致（SWC / esbuild）
+
+### 现象（Symptoms）
+
+- Apple Silicon 上 shell/Node 跑在 Rosetta 下时可能出现：`uname -m` 是 `x86_64`、`node -p process.arch` 是 `x64`，但 `node_modules` 里的原生二进制是按 arm64 安装的。
+- 运行 Jest 时：
+
+  ```text
+  ⚠ Attempted to load @next/swc-darwin-x64, but it was not installed
+  ⨯ Failed to load SWC binary for darwin/x64, see more info here: https://nextjs.org/docs/messages/failed-loading-swc
+  ```
+
+- 运行 `tsx` 时 esbuild 报：
+
+  ```text
+  You installed esbuild for another platform than the one you're currently using.
+  ...
+  at generateBinPath (.../node_modules/esbuild/lib/main.js:...)
+  ```
+
+- 本地检查：`node_modules/@next/swc-darwin-arm64` 存在，但 `node_modules/@next/swc-darwin-x64` 不存在。
+
+### 根因（Root Cause）
+
+- 当前 Node 进程的架构和安装 `node_modules` 时的架构不一致（常见于一个进程在 Rosetta 内、另一个在 Rosetta 外）。Next/SWC 和 esbuild 因此都找不到与当前进程匹配的原生二进制。
+- 这不是依赖版本或源码问题，重装依赖也要保证安装和运行用的 Node 架构一致。
+
+### 如何解决（Fix）
+
+1. 对齐架构：确认 `node -p process.arch` 与 `ls node_modules/@next` 中实际的 `swc-darwin-*` 一致。
+2. 用与依赖相同的架构运行命令。本次在依赖为 arm64 时用：
+
+   ```sh
+   arch -arm64 /usr/local/bin/node --experimental-vm-modules node_modules/jest/bin/jest.js <test>
+   arch -arm64 /usr/local/bin/node node_modules/next/dist/bin/next build
+   ```
+
+3. 或者用当前运行的 Node 架构重新安装依赖，例如 `rm -rf node_modules && yarn install`。
+
+`arch -arm64` 后的 Node 路径按本机实际位置调整。
