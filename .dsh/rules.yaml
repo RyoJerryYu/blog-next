@@ -20,6 +20,16 @@ rules:
     action: allow
     reason: "允许创建 PR"
 
+  - id: gh-pr-comment
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["pr", "comment"] } }
+    action: allow
+    reason: "允许发表 PR 评论"
+
+  - id: gh-pr-edit
+    match: { tools: [bash, pwsh], argv: { command: gh, args: ["pr", "edit"] } }
+    action: allow
+    reason: "允许编辑 PR"
+
   - id: gh-pr-list
     match: { tools: [bash, pwsh], argv: { command: gh, args: ["pr", "list"] } }
     action: allow
