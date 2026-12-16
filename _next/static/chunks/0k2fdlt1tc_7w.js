@@ -1,10 +1,10 @@
-__turbopack_load_page_chunks__("/testwiki/[[...slugs]]", [
-  "static/chunks/01gi3twrp9rym.js",
+__turbopack_load_page_chunks__("/learn_from_ai", [
+  "static/chunks/1gdab20uxio19.js",
   "static/chunks/1hyo2b2c-7w68.js",
   "static/chunks/3vltyq78_hlqi.js",
+  "static/chunks/24lekgcbakdbx.js",
   "static/chunks/3_ogb3rzasaza.js",
   "static/chunks/0xb8e1gkoxvnu.js",
-  "static/chunks/375u5nrb_8jbv.js",
   "static/chunks/3n6n0_of1qsh6.js",
   "static/chunks/147oybkdcwvek.css",
   "static/chunks/0cabq4fvtd4k3.css",
