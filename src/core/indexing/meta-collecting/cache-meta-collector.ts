@@ -4,7 +4,7 @@ import fs, { existsSync } from "fs";
 import { mkdir, readFile, writeFile } from "fs/promises";
 import git from "isomorphic-git";
 import { dirname } from "path";
-import { dayJsFromCommit } from "../utils/git-utils";
+import { dayJsFromCommit, resolveGitLogOptions } from "../utils/git-utils";
 import { MetaCollector } from "./meta-collecting";
 
 /**
@@ -54,7 +54,12 @@ export class CacheMetaCollector<Meta extends BaseMeta>
    * @returns Dayjs object representing last commit time
    */
   updatedAtFromGit = async (filePath: string): Promise<dayjs.Dayjs> => {
-    const commits = await git.log({ fs, dir: this.gitDir, filepath: filePath });
+    const commits = await git.log({
+      fs,
+      dir: this.gitDir,
+      ...resolveGitLogOptions(this.gitDir),
+      filepath: filePath,
+    });
     return dayJsFromCommit(commits[0]);
   };
 
