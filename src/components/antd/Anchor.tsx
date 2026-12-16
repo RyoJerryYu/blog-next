@@ -2,7 +2,7 @@ import { type AnchorProps } from "antd";
 import { dynamicLoading } from "../Loading/dynamic-loading";
 
 const AnchorDyn = dynamicLoading(
-  async () => (await import("./client/Anchor")).Anchor,
+  async () => (await import("./clientComponent/Anchor")).Anchor,
   true
 );
 

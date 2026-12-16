@@ -15,7 +15,9 @@ const customJestConfig = {
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",
   },
-  testEnvironment: "jest-environment-jsdom",
+  // Node-only and Isomorphic tests run here; DOM tests opt in per file with
+  // `/** @jest-environment jsdom */`. See src/docs/README.md#testing.
+  testEnvironment: "node",
   // for importing ESM modules, should treat and transform them in node_modules
   // see: https://jestjs.io/docs/next/ecmascript-modules
   transform: {},

@@ -1,4 +1,3 @@
-"use client";
 import { useGlobalScript } from "@/hooks/use-global-Script";
 import { Box } from "@mui/material";
 import JXG from "jsxgraph";
