@@ -1,8 +1,8 @@
 __turbopack_load_page_chunks__("/learn_from_ai/[slug]", [
-  "static/chunks/018h2o_xjv6r8.js",
+  "static/chunks/0n4u07pmssoce.js",
   "static/chunks/1hyo2b2c-7w68.js",
   "static/chunks/3vltyq78_hlqi.js",
-  "static/chunks/375u5nrb_8jbv.js",
+  "static/chunks/24lekgcbakdbx.js",
   "static/chunks/3_ogb3rzasaza.js",
   "static/chunks/0xb8e1gkoxvnu.js",
   "static/chunks/3n6n0_of1qsh6.js",
