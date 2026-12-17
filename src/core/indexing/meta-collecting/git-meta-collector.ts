@@ -2,7 +2,7 @@ import { BasePathMapping } from "@/core/types/indexing";
 import dayjs from "dayjs";
 import fs from "fs";
 import git from "isomorphic-git";
-import { timeStrFromCommit } from "../utils/git-utils";
+import { resolveGitLogOptions, timeStrFromCommit } from "../utils/git-utils";
 import { MetaCollector } from "./meta-collecting";
 
 export type GitMeta = {
@@ -49,7 +49,12 @@ export class GitMetaCollector implements MetaCollector<GitMeta> {
 
     let commits;
     try {
-      commits = await git.log({ fs, dir: this.gitDir, filepath: filePath });
+      commits = await git.log({
+        fs,
+        dir: this.gitDir,
+        ...resolveGitLogOptions(this.gitDir),
+        filepath: filePath,
+      });
     } catch (e) {
       return {};
     }
