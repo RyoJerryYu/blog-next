@@ -84,7 +84,7 @@
     "@types/unist": "^3.0.2",
     "autoprefixer": "^10.7.1",
     "eslint": "10.17.0",
-    "eslint-config-next": "16.5.1",
+    "eslint-config-next": "16.5.2",
     "isomorphic-git": "^1.45.10",
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
