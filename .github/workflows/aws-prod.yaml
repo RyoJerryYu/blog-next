@@ -28,10 +28,11 @@ jobs:
           name: blog-next
           path: out
       
-      - name: Debug
+      - name: Check production sitemap
         run: |
-          ls -al out
-          cat out/sitemap.xml
+          test -s out/robots.txt
+          grep -q '<urlset ' out/sitemap.xml
+          test -z "$(find out -maxdepth 1 -name 'sitemap-*.xml' -print -quit)"
 
       - name: Configure AWS
         uses: aws-actions/configure-aws-credentials@v6

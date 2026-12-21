@@ -34,10 +34,10 @@ jobs:
           name: blog-next
           path: out
       
-      - name: Debug
+      - name: Check preview has no sitemap
         run: |
-          ls -al out
-          cat out/sitemap.xml
+          test -s out/robots.txt
+          test ! -e out/sitemap.xml
 
       - name: Configure AWS
         uses: aws-actions/configure-aws-credentials@v6
