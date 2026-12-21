@@ -31,10 +31,10 @@ jobs:
           name: blog-next
           path: out
       
-      - name: Debug
+      - name: Check GitHub Pages has no sitemap
         run: |
-          ls -al out
-          cat out/sitemap.xml
+          test -s out/robots.txt
+          test ! -e out/sitemap.xml
 
       - name: Deploy
         # https://github.com/JamesIves/github-pages-deploy-action
